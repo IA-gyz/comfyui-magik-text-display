@@ -2,7 +2,7 @@
 
 ## Installation
 
-Extract `magik_text_display` into `ComfyUI/custom_nodes/`, restart ComfyUI,
+Extract `comfyui-magik-text-display` into `ComfyUI/custom_nodes/`, restart ComfyUI,
 then refresh the browser (Ctrl+Shift+R if necessary).
 Add **Magik → Text → Magik text Display**.
 No extra Python dependencies are required.
@@ -45,4 +45,18 @@ Sizes are CSS pixels before ComfyUI canvas zoom.
 `__init__.py` registers `MagikTextDisplay` and exposes `./js`.
 `magik_text_display.py` returns UI text plus the unchanged output list.
 `js/magik_text_display.js` creates the DOM preview and binds typography controls.
+`js/typography.js` holds the framework-free font and autofit helpers.
 Only this node type is patched. Rendering uses `textContent`, not HTML parsing.
+
+## Tests
+
+The backend pass-through and the typography helpers are hermetically tested
+(no ComfyUI, no browser, no network). Run from the workspace root:
+
+```bash
+node --test comfyui-magik-text-display/tests/
+.dev-comfyui/dev-venv/bin/python -m unittest discover -s comfyui-magik-text-display/tests -v
+```
+
+Browser-level behavior (DOM preview, autofit layout, expanded panel, workflow
+persistence) is not covered by automated tests.

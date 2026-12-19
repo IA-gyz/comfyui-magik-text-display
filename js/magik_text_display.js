@@ -1,30 +1,5 @@
 import { app } from "../../scripts/app.js";
-
-const GENERIC_FONTS = {
-    "Sans-serif": "sans-serif",
-    "Serif": "serif",
-    "Monospace": "monospace",
-    "System UI": "system-ui, sans-serif",
-};
-
-function largestFittingFontSize(content, area) {
-    // Find the largest whole-pixel size that fits both dimensions.
-    let low = 1;
-    let high = 128;
-    let best = 1;
-    while (low <= high) {
-        const size = Math.floor((low + high) / 2);
-        content.style.fontSize = `${size}px`;
-        if (content.scrollHeight <= area.clientHeight && content.scrollWidth <= area.clientWidth) {
-            best = size;
-            low = size + 1;
-        } else {
-            high = size - 1;
-        }
-    }
-    content.style.fontSize = `${best}px`;
-    return best;
-}
+import { fontFamilyFor, largestFittingFontSize } from "./typography.js";
 
 let activePanel = null;
 
@@ -179,7 +154,7 @@ app.registerExtension({
             const isAutofit = () => this.widgets.find((w) => w.name === "autofit")?.value === true;
             const updateStyle = () => {
                 const font = this.widgets.find((w) => w.name === "font")?.value ?? "Sans-serif";
-                preview.style.fontFamily = GENERIC_FONTS[font] ?? `"${font}", ${/Mono|Courier/.test(font) ? "monospace" : /Serif|Georgia/.test(font) ? "serif" : "sans-serif"}`;
+                preview.style.fontFamily = fontFamilyFor(font);
                 if (isAutofit() && preview.clientWidth > 0 && preview.clientHeight > 0) {
                     largestFittingFontSize(preview, preview);
                     return;
